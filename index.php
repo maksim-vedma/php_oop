@@ -15,7 +15,6 @@ $hp = new Book("Harry Potter", "JK Rolling", 1998, 200);
 $lotr = new Book("Lord of the Rings", "Tolkien", 1960, 700);
 
 // Faire en sorte que Bernard EMPRUNTE un livre
-
 $loan = new Loan($bernard, $hp);
 
 // L'afficher convenablement
