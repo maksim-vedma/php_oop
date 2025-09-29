@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-// ajouter les props
 class Member
 {
     public function __construct(
@@ -11,19 +10,6 @@ class Member
         private string $email,
     ) {
     }
-
-    // Props
-    /* private string $firstname; */
-    /* private string $lastname; */
-    /* private string $email; */
-    /**/
-    /* public function __construct(string $firstname, string $lastname, string $email) */
-    /* { */
-    /*     $this->firstname = $firstname; */
-    /*     $this->lastname = $lastname; */
-        /* $this->setEmail($email); */
-    /* } */
-
 
     // Methods
     public function getFirstname(): string
@@ -56,6 +42,11 @@ class Member
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->email = $email;
         }
+    }
+
+    public function getFullname(): string
+    {
+        return strtoupper($this->getLastname()) . " " . $this->getFirstname();
     }
 
 }
