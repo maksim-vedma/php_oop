@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Enum\LoanStatus;
+
 class Loan
 {
     const LOAN_DURATION = "+2 weeks";
@@ -10,7 +12,13 @@ class Loan
         private Member $member,
         private Media $media,
         private \DateTime $createdAt = new \DateTime(),
+        public ?\DateTime $returnedAt = null,
     ) {
+    }
+
+    public function isReturned(): bool
+    {
+        return $this->returnedAt !== null;
     }
 
     public function getDueAt(): \DateTime
@@ -20,12 +28,20 @@ class Loan
 
     public function isExpired(): bool
     {
-        // Le prêt est en retard ? Oui ou non 
-        return true;
+        $dueAt = $this->getDueAt();
+        $now = new \DateTime();
+
+        return $now > $dueAt;
     }
 
-    public function getStatus(): string
+    public function getStatus(): LoanStatus
     {
-        return "?????";
+        if ($this->isReturned()) {
+            return LoanStatus::RETURNED;
+        } else if ($this->isExpired()) {
+            return LoanStatus::LATE;
+        } 
+
+        return LoanStatus::ACTIVE;
     }
 }
