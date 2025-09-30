@@ -2,8 +2,12 @@
 
 namespace App\Entity;
 
+use App\Trait\Savable;
+
 abstract class Media
 {
+    use Savable;
+
     public function __construct(
         protected string $title,
         protected string $author,

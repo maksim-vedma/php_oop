@@ -4,10 +4,13 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Entity\Book;
+use App\Entity\Duck;
+use App\Entity\Media;
 use App\Entity\Member;
 use App\Entity\Movie;
 use App\Entity\Music;
 use App\Enum\LoanStatus;
+use App\Trait\Savable;
 
 // Liste des membres (Members) ========================
 $bernard = new Member("Bernard", "Dupont", "bernard@google.com");
@@ -31,16 +34,24 @@ $inception = new Movie("Inception", "Christopher Nolan", 2010, 148 * 60);
 $daddyCool = new Music("Daddy Cool", "Boney M", 1976, 208);
 $bohemianRap = new Music("Bohemian Rhapsody", "Queen", 1975, 360);
 
-$loan = $bernard->loanMedia($hp);
-$loan2 = $charlotte->loanMedia($inception);
+$duck = new Duck();
 
-/* echo $hp->getDetails() . PHP_EOL; */
-/* echo $inception->getDetails() . PHP_EOL; */
-/* echo $daddyCool->getDetails() .PHP_EOL; */
+/* $bernard->save(); */
 
-echo $loan->getStatus()->name;
+/* $lotr->save(); */
+/* $fightClub->save(); */
 
-echo LoanStatus::RETURNED->name; // RETURNED
+$json = json_encode($bernard);
+
+echo $json;
+
+$decode = json_decode($json);
+
+var_dump($decode);
 
 
-/* echo $loan->getStatus()->value; */
+
+
+
+
+

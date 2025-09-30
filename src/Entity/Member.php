@@ -2,10 +2,14 @@
 
 namespace App\Entity;
 
+use App\Trait\Savable;
 use App\Validator\EmailValidator;
+use JsonSerializable;
 
-class Member
+class Member implements JsonSerializable
 {
+    use Savable;
+
     public function __construct(
         private string $firstname,
         private string $lastname,
@@ -13,7 +17,6 @@ class Member
     ) {
     }
 
-    // Methods
     public function getFirstname(): string
     {
         return $this->firstname;
@@ -56,6 +59,14 @@ class Member
     public function loanMedia(Media $media): Loan
     {
         return new Loan($this, $media);
+    }
+
+    public function jsonSerialize(): array
+    {
+        return [
+            'name' => $this->getFullname(),
+            'email' => $this->getEmail(),
+        ];
     }
 
 }
