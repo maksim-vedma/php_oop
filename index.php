@@ -3,22 +3,32 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Entity\Book;
-use App\Entity\Loan;
 use App\Entity\Member;
+use App\Entity\Movie;
+use App\Entity\Music;
 
 // Liste des membres (Members) ========================
 $bernard = new Member("Bernard", "Dupont", "bernard@google.com");
-$charlotte = new Member("charlotte", "chevalier", "chacha@google.fr");
+$charlotte = new Member("Charlotte", "Chevalier", "chacha@google.fr");
 
 // Liste des livres (Books) ===========================
-$hp = new Book("Harry Potter", "JK Rolling", 1998, 200);
+$hp = new Book("Harry Potter", "JK Rowling", 1998, 200);
 $lotr = new Book("Lord of the Rings", "Tolkien", 1960, 700);
 
-// Faire en sorte que Bernard EMPRUNTE un livre
-$loan = new Loan($bernard, $hp);
+// Liste des Movies
+$fightClub = new Movie("Fight Club", "David Fincher", 1999, 139 * 60);
+$inception = new Movie("Inception", "Christopher Nolan", 2010, 148 * 60);
 
-// L'afficher convenablement
-echo $loan->getDueAt()->format("d-m-Y");
+// Liste des Musiques
+$daddyCool = new Music("Daddy Cool", "Boney M", 1976, 208);
+$bohemianRap = new Music("Bohemian Rhapsody", "Queen", 1975, 60 * 6);
 
-echo "Un gros livre doit avoir au moins " . Book::PAGES_THRESHOLD  . " pages !";
+$loan = $bernard->loanMedia($hp);
+$loan2 = $charlotte->loanMedia($inception);
+
+echo $hp->getDetails() . PHP_EOL;
+echo $inception->getDetails() . PHP_EOL;
+echo $daddyCool->getDetails();
+
+/* $loan = $bernard emprunte $hp; */
 

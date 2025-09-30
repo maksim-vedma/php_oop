@@ -71,3 +71,13 @@ class Book {}
 
 echo Book::class; // retournera le namepace complet "App\Entity\Book"
 ```
+
+## Magic Methods
+Un emsemble de méthodes qui peuvent être définies sur un objet PHP et s'appellent automatiquement dans une condition précise.
+
+### __construct
+Se lance automatiquement à l'instantiation de l'objet quand on utilise la syntaxe "new".
+```php
+$instance = new Member(); // __construct est exécuté
+$instance = new Member($param1, $param2);
+```

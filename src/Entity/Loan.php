@@ -8,7 +8,7 @@ class Loan
 
     public function __construct(
         private Member $member,
-        private Book $book,
+        private Media $media,
         private \DateTime $createdAt = new \DateTime(),
     ) {
     }
@@ -22,5 +22,10 @@ class Loan
     {
         // Le prêt est en retard ? Oui ou non 
         return true;
+    }
+
+    public function getStatus(): string
+    {
+        return "?????";
     }
 }

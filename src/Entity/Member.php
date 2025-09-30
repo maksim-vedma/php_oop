@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Validator\EmailValidator;
+
 class Member
 {
     public function __construct(
@@ -17,7 +19,7 @@ class Member
         return $this->firstname;
     }
 
-    public function setFirstname(string $firstname)
+    public function setFirstname(string $firstname): void
     {
         $this->firstname = $firstname;
     }
@@ -27,7 +29,7 @@ class Member
         return $this->lastname;
     }
 
-    public function setLastname(string $lastname)
+    public function setLastname(string $lastname): void
     {
         $this->lastname = $lastname;
     }
@@ -37,9 +39,11 @@ class Member
         return $this->email;
     }
 
-    public function setEmail(string $email)
+    public function setEmail(string $email): void
     {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $validator = new EmailValidator();
+
+        if ($validator($email)) {
             $this->email = $email;
         }
     }
@@ -47,6 +51,11 @@ class Member
     public function getFullname(): string
     {
         return strtoupper($this->getLastname()) . " " . $this->getFirstname();
+    }
+
+    public function loanMedia(Media $media): Loan
+    {
+        return new Loan($this, $media);
     }
 
 }
